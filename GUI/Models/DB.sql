@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS magas_hegyek
+
+CREATE TABLE IF NOT EXISTS hegycsucsok (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	nev VARCHAR(100) NOT NULL,
+	hegyseg VARCHAR(100) NOT NULL,
+	orszag VARCHAR(100) NOT NULL,
+	magassag INT NOT NULL,
+	tipus VARCHAR(30) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS meresek(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	hegycsucs_id INT NOT NULL,
+	meres_datum DATE NOT NULL,
+	homerseklet DECIMAL(5,2) NOT NULL,
+	szelsebesseg DECIMAL(6,2) NOT NULL,
+	hovastagsag INT NOT NULL,
+	FOREIGN KEY (hegycsucs_id) REFERENCES hegycsucsok(id)
+)
